@@ -1,7 +1,7 @@
 import { httpFetch } from '../../request'
 import { decodeName, formatPlayTime, sizeFormate, dateFormat, formatPlayCount } from '../../index'
 import infSign from './vendors/infSign.min'
-import { signatureParams } from './util'
+import { signatureParams, formatKgImg } from './util'
 
 const handleSignature = (id, page, limit) => new Promise((resolve, reject) => {
   infSign({ appid: 1058, type: 0, module: 'playlist', page, pagesize: limit, specialid: id }, null, {
@@ -139,7 +139,7 @@ export default {
       source: 'kg',
       info: {
         name,
-        img: pic,
+        img: formatKgImg(pic),
         desc,
         // author: body.result.info.userinfo.username,
         // play_count: formatPlayCount(body.result.listen_num),
@@ -255,7 +255,7 @@ export default {
       author: item.nickname,
       name: item.specialname,
       time: dateFormat(item.publish_time || item.publishtime, 'Y-M-D'),
-      img: item.img || item.imgurl,
+      img: formatKgImg(item.img || item.imgurl),
       total: item.songcount,
       grade: item.grade,
       desc: item.intro,
@@ -377,7 +377,7 @@ export default {
       source: 'kg',
       info: {
         name: info.name,
-        img: (info.img_size && info.img_size.replace('{size}', 240)) || info.img,
+        img: formatKgImg(info.img_size || info.img, 240),
         // desc: body.result.info.list_desc,
         author: info.username,
         // play_count: formatPlayCount(info.count),
@@ -407,7 +407,7 @@ export default {
       source: 'kg',
       info: {
         name: songInfo.info.name,
-        img: songInfo.info.img,
+        img: formatKgImg(songInfo.info.img),
         // desc: body.result.info.list_desc,
         author: songInfo.info.username,
         // play_count: formatPlayCount(info.count),
@@ -999,7 +999,7 @@ export default {
               author: item.nickname,
               name: item.specialname,
               time: dateFormat(item.publishtime, 'Y-M-D'),
-              img: item.imgurl,
+              img: formatKgImg(item.imgurl),
               grade: item.grade,
               desc: item.intro,
               total: item.songcount,

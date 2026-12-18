@@ -56,7 +56,8 @@ export default {
       source: 'kg',
       interval: formatPlayTime(rawData.Duration),
       _interval: rawData.Duration,
-      img: rawData.Image || null,
+      // Image 字段带 {size} 占位符，不替换会被酷狗当成非法尺寸返回默认黑胶图
+      img: formatKgImg(rawData.Image) || null,
       lrc: null,
       otherSource: null,
       hash: rawData.FileHash,
