@@ -192,6 +192,9 @@ const handleRestorePlay = async(restorePlayInfo: LX.Player.SavedPlayInfo) => {
     ) return
     setMusicInfo({ pic: url })
     global.app_event.picUpdated()
+  }).catch((err: Error) => {
+    // 封面获取失败不应中断播放流程，也不能让 Promise 未处理
+    console.log(err)
   })
 
   void getLyricInfo({ musicInfo }).then((lyricInfo) => {
@@ -224,6 +227,8 @@ const debouncePlay = debounceBackgroundTimer((musicInfo: LX.Player.PlayMusic) =>
       playerState.loadErrorPicUrl == url) return
     setMusicInfo({ pic: url })
     global.app_event.picUpdated()
+  }).catch((err: Error) => {
+    console.log(err)
   })
 
   void getLyricInfo({ musicInfo }).then((lyricInfo) => {

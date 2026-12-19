@@ -17,6 +17,7 @@ import {
   updateCurrentTrackMetadata,
 } from './trackPlayerCore'
 import { loadPlaybackResource } from './engine/resourceLoader'
+import { normalizePicUrl } from '@/utils/pic'
 
 export { getCurrentTrack, restoreTrack }
 export { state }
@@ -96,7 +97,7 @@ const updateMetaInfo = async(mInfo: LX.Player.MusicInfo, lyric?: string, isPlayi
   // }
   // console.log('+++++updateMetaInfo+++++', mInfo.name)
   state.isPlaying = isPlaying
-  let artwork = isShowNotificationImage ? mInfo.pic ?? undefined : undefined
+  let artwork = isShowNotificationImage ? normalizePicUrl(mInfo.pic) || undefined : undefined
   let name: string
   let singer: string
   let album: string | undefined

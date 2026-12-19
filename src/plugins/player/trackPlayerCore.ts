@@ -4,6 +4,7 @@ import { NativeModules, Platform } from 'react-native'
 import settingState from '@/store/setting/state'
 import { seekToTime } from './seek'
 import { clearNowPlayingInfo, updateNowPlayingInfo } from '@/utils/nativeModules/nowPlaying'
+import { normalizePicUrl } from '@/utils/pic'
 
 const list: LX.Player.Track[] = []
 
@@ -61,7 +62,9 @@ export const buildTracks = (musicInfo: LX.Player.PlayMusic, url?: LX.Player.Trac
   const track = [] as LX.Player.Track[]
   const isShowNotificationImage = settingState.setting['player.isShowNotificationImage']
   const album = mInfo.album || undefined
-  const artwork = isShowNotificationImage && mInfo.pic && httpRxp.test(mInfo.pic) ? mInfo.pic : undefined
+  // 传给系统播放器的封面地址不会经过图片组件，这里统一做规范化（替换 {size} 占位符、酷狗图片升级 https）
+  const picUrl = normalizePicUrl(mInfo.pic)
+  const artwork = isShowNotificationImage && picUrl && httpRxp.test(picUrl) ? picUrl : undefined
   if (url) {
     track.push({
       id: `${mInfo.id}__//${Math.random()}__//${url}`,
@@ -128,19 +131,24 @@ export const updateCurrentTrackMetadata = async(metadata: {
   elapsedTime?: number
   playbackRate?: number
 }) => {
+  // 这里是所有元数据更新的统一出口，兜底规范化封面地址，避免占位符地址漏到原生层
+  const normalizedMetadata = {
+    ...metadata,
+    artwork: normalizePicUrl(metadata.artwork) || undefined,
+  }
   const currentTrackIndex = await TrackPlayer.getCurrentTrack().catch(() => null)
   if (currentTrackIndex != null && currentTrackIndex > -1) {
-    await TrackPlayer.updateMetadataForTrack(currentTrackIndex, metadata).catch(() => {})
+    await TrackPlayer.updateMetadataForTrack(currentTrackIndex, normalizedMetadata).catch(() => {})
   }
   if (Platform.OS == 'ios') {
     const nowPlayingMetadata: Parameters<typeof updateNowPlayingInfo>[0] = {
-      ...metadata,
-      artwork: metadata.artwork ?? '',
+      ...normalizedMetadata,
+      artwork: normalizedMetadata.artwork ?? '',
     }
-    if (metadata.playbackRate !== undefined) nowPlayingMetadata.playbackRate = metadata.playbackRate
+    if (normalizedMetadata.playbackRate !== undefined) nowPlayingMetadata.playbackRate = normalizedMetadata.playbackRate
     await updateNowPlayingInfo(nowPlayingMetadata).catch(() => {})
   } else {
-    await TrackPlayer.updateNowPlayingMetadata(metadata, trackPlayerState.isPlaying).catch(() => {})
+    await TrackPlayer.updateNowPlayingMetadata(normalizedMetadata, trackPlayerState.isPlaying).catch(() => {})
   }
 }
 

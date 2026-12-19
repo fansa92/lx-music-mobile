@@ -2,6 +2,7 @@ import pako from 'pako'
 import { Buffer } from 'buffer'
 import { toMD5 } from '../utils'
 import { httpFetch } from '../../request'
+import { normalizePicUrl } from '../../pic'
 
 // https://github.com/lyswhut/lx-music-desktop/issues/296#issuecomment-683285784
 const enc_key = Buffer.from([0x40, 0x47, 0x61, 0x77, 0x5e, 0x32, 0x74, 0x47, 0x51, 0x36, 0x31, 0x2d, 0xce, 0xd2, 0x6e, 0x69], 'binary')
@@ -50,10 +51,7 @@ const KG_DFID = '-'
  * @param {string} url
  * @param {number} size
  */
-export const formatKgImg = (url, size = 480) => {
-  if (!url) return ''
-  return url.replace('{size}', String(size)).replace(/^http:\/\//, 'https://')
-}
+export const formatKgImg = (url, size = 480) => normalizePicUrl(url, size)
 
 // 酷狗开放接口有两个入口域名，后端服务一致：
 // - openapi.kugou.com：直连业务服务，兼容性更好

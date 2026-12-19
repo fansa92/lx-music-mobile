@@ -2,6 +2,7 @@ import { httpFetch } from '../../request'
 // import { decodeName, formatPlayTime, sizeFormate } from '../../index'
 // import { signatureParams } from './util'
 import { getMusicInfosByList } from './musicInfo'
+import { formatKgImg } from './util'
 
 export default {
   filterAlbum(rawList) {
@@ -26,7 +27,7 @@ export default {
       info: {
         name: body.data.singername,
         desc: body.data.intro,
-        img: body.data.imgurl.replace('{size}', '480'),
+        img: formatKgImg(body.data.imgurl),
       },
     }
   },

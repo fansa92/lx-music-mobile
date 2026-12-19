@@ -6,6 +6,7 @@ import { View, type ViewProps, StyleSheet, Image as FastImage } from 'react-nati
 // import FastImage, { type FastImageProps } from 'react-native-fast-image'
 import Text from './Text'
 import { useLayout } from '@/utils/hooks'
+import { normalizePicUrl } from '@/utils/pic'
 // export type { OnLoadEvent } from 'react-native-fast-image'
 
 export interface ImageProps extends ViewProps {
@@ -34,10 +35,8 @@ const normalizeUri = (url?: string | number | null) => {
   if (!url) return url
   if (url.startsWith('/')) return 'file://' + url
 
-  let uri = url.trim()
-
-  if (uri.startsWith('//')) uri = 'https:' + uri
-  if (uri.includes('{size}')) uri = uri.replace(/\{size\}/g, '400')
+  // 统一处理 {size} 占位符（酷狗）与酷狗图片域名升级 https，与传给系统播放器的地址保持一致
+  const uri = normalizePicUrl(url, 400)
 
   return encodeUriSafe(uri)
 }

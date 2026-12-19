@@ -473,7 +473,7 @@ export default {
       source: 'kg',
       info: {
         name: listInfo.name,
-        img: listInfo.pic && listInfo.pic.replace('{size}', 240),
+        img: formatKgImg(listInfo.pic, 240) || null,
         // desc: body.result.info.list_desc,
         author: listInfo.list_create_username,
         // play_count: formatPlayCount(listInfo.count),
@@ -531,7 +531,7 @@ export default {
       source: 'kg',
       info: {
         name: info.name,
-        img: info.pic && info.pic.replace('{size}', 240),
+        img: formatKgImg(info.pic, 240) || null,
         desc: info.intro,
         author: info.list_create_username,
         // play_count: formatPlayCount(info.playcount),
@@ -562,7 +562,7 @@ export default {
       source: 'kg',
       info: {
         name: info.specialname,
-        img: info.imgurl && info.imgurl.replace('{size}', 240),
+        img: formatKgImg(info.imgurl, 240) || null,
         desc: info.intro,
         author: info.nickname,
         play_count: formatPlayCount(info.playcount),
@@ -613,7 +613,7 @@ export default {
       source: 'kg',
       info: {
         name: listInfo.specialname,
-        img: listInfo.imgurl && listInfo.imgurl.replace('{size}', 240),
+        img: formatKgImg(listInfo.imgurl, 240) || null,
         // desc: body.result.info.list_desc,
         author: listInfo.nickname,
         // play_count: formatPlayCount(info.count),
@@ -634,7 +634,7 @@ export default {
       source: 'kg',
       info: {
         name: listInfo.specialname,
-        img: listInfo.imgurl && listInfo.imgurl.replace('{size}', 240),
+        img: formatKgImg(listInfo.imgurl, 240) || null,
         // desc: body.result.info.list_desc,
         author: listInfo.nickname,
         // play_count: formatPlayCount(info.count),
